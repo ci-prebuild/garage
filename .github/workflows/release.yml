@@ -23,6 +23,7 @@ on:
     - '.github/workflows/release.yml'
 
 concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -49,10 +50,6 @@ jobs:
           # Version should be kept in lockstep with the x86_64 version
           os: ubuntu-22.04-arm
           rust: stable
-jobs:
-  build:
-    name: "Build garage ${{ matrix.build }}"
-    runs-on: docker
     steps:
       - name: Copy source repo
         run: |
