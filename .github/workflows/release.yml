@@ -60,12 +60,24 @@ jobs:
         with:
           toolchain: ${{ matrix.rust }}
       - name: Build garage
-        run: cargo build --release
-      - name: "Upload garage_${{ matrix.build }} to artifacts"
+        run: |
+          cargo build --release
+          mv target/release/garage target/release/garage-${{ matrix.build }}
+      - name: "Upload garage-${{ matrix.build }} to artifacts"
         uses: actions/upload-artifact@v7
         if: env.preview == 'true'
         with:
-          name: "garage_${{ matrix.build }}"
-          path: target/release/garage
+          name: garage-${{ matrix.build }}
+          path: target/release/garage-${{ matrix.build }}
           archive: false
           if-no-files-found: error
+      - name: Upload garage-${{ matrix.build }} to release
+        uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # 2.11.5
+        if: env.preview == 'false'
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          asset_name: garage-${{ matrix.build }}
+          file: target/release/garage-${{ matrix.build }}
+          tag: ${{ github.ref_name }}
+          overwrite: true
+
