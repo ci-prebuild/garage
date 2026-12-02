@@ -1,7 +1,7 @@
 name: Release
 
 env:
-  PKG_VERSION: "2026.07.28"
+  PKG_VERSION: "2026.12.02"
   PKG_REPO: "https://git.deuxfleurs.fr/Deuxfleurs/garage.git"
   PKG_REF: "08af0e1310f959b0f2ed28b6a3071ab94dc86524"
   # Preview mode: Publishes the build output as a CI artifact instead of creating
